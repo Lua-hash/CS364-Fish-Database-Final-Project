@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bejf1xaleesh8"]
+
+[ext_resource type="Script" uid="uid://qync1jl26ljp" path="res://fish_storage_item_display.gd" id="1_ihxl5"]
+[ext_resource type="Script" uid="uid://dwfa3840t3q3a" path="res://TextDisplay.gd" id="1_s53ny"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l16m3"]
+font_size = 10
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1832636419 node_paths=PackedStringArray("TextDisplay")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ihxl5")
+TextDisplay = NodePath("TextDisplay")
+
+[node name="TextDisplay" type="Label" parent="." unique_id=1142103933]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_l16m3")
+script = ExtResource("1_s53ny")

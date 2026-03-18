@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bs85hkao2y7fl"]
+
+[ext_resource type="Script" uid="uid://pa8g8apbt60m" path="res://fish.gd" id="1_xu20i"]
+[ext_resource type="Texture2D" uid="uid://crdsjas5wdwhf" path="res://Fish.png" id="2_hgn23"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgn23"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ik3a"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oovoc"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vtik"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10mov"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn1kp"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlehx"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgvfm"]
+atlas = ExtResource("2_hgn23")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ndls"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgn23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ik3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oovoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vtik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10mov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn1kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlehx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgvfm")
+}],
+"loop": true,
+"name": &"FishSwim",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hgn23"]
+size = Vector2(33, 16)
+
+[node name="Fish" type="Node2D" unique_id=1245322361 node_paths=PackedStringArray("Visual")]
+script = ExtResource("1_xu20i")
+Visual = NodePath("FishSprite")
+YSpeed = 1.0
+
+[node name="FishSprite" type="AnimatedSprite2D" parent="." unique_id=373782915]
+sprite_frames = SubResource("SpriteFrames_8ndls")
+animation = &"FishSwim"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1818694786]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2092999964]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_hgn23")

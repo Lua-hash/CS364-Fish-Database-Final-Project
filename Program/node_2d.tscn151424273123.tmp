@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cj8adjp0sytuu"]
+
+[ext_resource type="Script" uid="uid://dx5jodmvan083" path="res://character_body_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://f47dh7ieyhcv" path="res://UIController.gd" id="2_d21ai"]
+[ext_resource type="PackedScene" uid="uid://bs85hkao2y7fl" path="res://fish.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://bejf1xaleesh8" path="res://FishStorageItemDisplay.tscn" id="2_kdubu"]
+[ext_resource type="Script" uid="uid://bu7irdap7q2na" path="res://fish_spawner.gd" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://cic35gy5xmd8k" path="res://SQL_DataBase_Creator.gd" id="4_0hol4"]
+[ext_resource type="Script" uid="uid://bkylacjlwh2sp" path="res://SQL_Controller.gd" id="5_q6r6c"]
+
+[sub_resource type="Gradient" id="Gradient_wtcfe"]
+colors = PackedColorArray(0, 0, 0, 0.43529412, 1, 1, 1, 0.5529412)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
+gradient = SubResource("Gradient_wtcfe")
+width = 128
+height = 128
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(128, 128)
+
+[node name="Node2D" type="Node2D" unique_id=1022415411]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=735961739]
+script = ExtResource("1_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1406430581]
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1702482503]
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=206361444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=458205571]
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[node name="Control" type="Control" parent="CharacterBody2D" unique_id=1029358033]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_d21ai")
+
+[node name="Button" type="Button" parent="CharacterBody2D/Control" unique_id=976253548]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -310.0
+offset_right = -479.0
+offset_bottom = -279.0
+text = "RUpture"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CharacterBody2D/Control" unique_id=117627636]
+layout_mode = 0
+offset_left = -466.0
+offset_top = -306.0
+offset_right = -163.0
+offset_bottom = -31.0
+
+[node name="FoldableContainer" type="FoldableContainer" parent="CharacterBody2D/Control/ScrollContainer" unique_id=1350920911]
+layout_mode = 2
+folded = true
+title = "Fish Storage"
+title_alignment = 1
+
+[node name="TextDisplay" parent="CharacterBody2D/Control/ScrollContainer/FoldableContainer" unique_id=1142103933 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="Fish Spawner" type="Node2D" parent="." unique_id=707128243 node_paths=PackedStringArray("Camera")]
+script = ExtResource("3_0hol4")
+Fish = ExtResource("2_epypp")
+Camera = NodePath("../CharacterBody2D/Camera2D")
+
+[node name="Timer" type="Timer" parent="Fish Spawner" unique_id=141156216]
+wait_time = 0.1
+autostart = true
+
+[node name="SQL DataBase Creator" type="Control" parent="." unique_id=36241611 node_paths=PackedStringArray("SQLController")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -704.0
+offset_top = -144.0
+offset_right = -646.0
+offset_bottom = -104.0
+script = ExtResource("4_0hol4")
+SQLController = NodePath("SQL Controller")
+
+[node name="SQL Controller" type="Control" parent="SQL DataBase Creator" unique_id=892130983 node_paths=PackedStringArray("FishStorageVisualBox")]
+anchors_preset = 0
+offset_left = -654.0
+offset_top = -134.0
+offset_right = -628.0
+offset_bottom = -118.0
+script = ExtResource("5_q6r6c")
+FishStorageItem = ExtResource("2_kdubu")
+FishStorageVisualBox = NodePath("../../CharacterBody2D/Control/ScrollContainer/FoldableContainer")
+
+[connection signal="area_entered" from="CharacterBody2D/Area2D" to="SQL DataBase Creator/SQL Controller" method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CharacterBody2D/Control/Button" to="SQL DataBase Creator/SQL Controller" method="_on_button_pressed"]
+[connection signal="folding_changed" from="CharacterBody2D/Control/ScrollContainer/FoldableContainer" to="SQL DataBase Creator/SQL Controller" method="_on_v_box_container_folding_changed"]
+[connection signal="timeout" from="Fish Spawner/Timer" to="Fish Spawner" method="_on_timer_timeout"]
+[connection signal="UpdateText" from="SQL DataBase Creator/SQL Controller" to="CharacterBody2D/Control" method="_on_sql_controller_update_text"]

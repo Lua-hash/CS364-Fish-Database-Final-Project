@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://cj8adjp0sytuu"]
+
+[ext_resource type="Script" uid="uid://dx5jodmvan083" path="res://character_body_2d.gd" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://bs85hkao2y7fl" path="res://fish.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://bejf1xaleesh8" path="res://TextDisplayer.tscn" id="2_kdubu"]
+[ext_resource type="Script" uid="uid://bu7irdap7q2na" path="res://fish_spawner.gd" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://b0105qlwux846" path="res://FishStorageOpen.gd" id="3_rj586"]
+[ext_resource type="Script" uid="uid://cic35gy5xmd8k" path="res://SQL_DataBase_Creator.gd" id="4_0hol4"]
+[ext_resource type="Curve" uid="uid://cbrde1r4vr1ha" path="res://ShakeCurve.tres" id="4_ir8iy"]
+[ext_resource type="Script" uid="uid://d3jb5xjr5jdyy" path="res://RecipesOpen.gd" id="5_4d7sh"]
+[ext_resource type="Script" uid="uid://bkylacjlwh2sp" path="res://SQL_Controller.gd" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://b1ev7h84srsf3" path="res://IngredientsOpen.gd" id="6_ir8iy"]
+[ext_resource type="PackedScene" uid="uid://c4qlrhg1iv1p0" path="res://ButtonDisplayer.tscn" id="11_hqns4"]
+
+[sub_resource type="Gradient" id="Gradient_wtcfe"]
+colors = PackedColorArray(0, 0, 0, 0.43529412, 1, 1, 1, 0.5529412)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
+gradient = SubResource("Gradient_wtcfe")
+width = 128
+height = 128
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(128, 128)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l16m3"]
+font_size = 10
+
+[node name="Node2D" type="Node2D" unique_id=1022415411]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=735961739]
+script = ExtResource("1_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1406430581]
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1702482503]
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=206361444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=458205571]
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[node name="UI" type="Control" parent="CharacterBody2D" unique_id=252243355]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FishStorage" type="Control" parent="CharacterBody2D/UI" unique_id=1029358033]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="OpenFishStorageButton" type="Button" parent="CharacterBody2D/UI/FishStorage" unique_id=976253548]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -310.0
+offset_right = -479.0
+offset_bottom = -279.0
+text = "Fish Storage"
+
+[node name="FishStorageOpen" type="Control" parent="CharacterBody2D/UI/FishStorage" unique_id=250093840]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("3_rj586")
+TweenCurve = ExtResource("4_ir8iy")
+Speed = 6.0
+
+[node name="FishStorageMenu" type="PanelContainer" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen" unique_id=1511008492]
+layout_mode = 1
+offset_left = -112.0
+offset_top = -122.0
+offset_right = 113.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu" unique_id=2072139921]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu/Scroll" unique_id=1972418846]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu/Scroll/VBox" unique_id=1142103933 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu/Scroll/VBox/TextDisplay" index="0" unique_id=1142103933]
+text = "Hello"
+label_settings = SubResource("LabelSettings_l16m3")
+
+[node name="BackButton" type="Button" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen" unique_id=1814739613]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -122.0
+offset_right = 153.0
+offset_bottom = -82.0
+text = "X"
+
+[node name="Title" type="PanelContainer" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen" unique_id=1371173753]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -145.0
+offset_right = -21.0
+offset_bottom = -122.0
+
+[node name="FishStorageTitle" type="Label" parent="CharacterBody2D/UI/FishStorage/FishStorageOpen/Title" unique_id=1438072516]
+layout_mode = 2
+text = "FishStorage"
+
+[node name="Recipes" type="Control" parent="CharacterBody2D/UI" unique_id=1128245769]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RecipesButton" type="Button" parent="CharacterBody2D/UI/Recipes" unique_id=2047916017]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -274.0
+offset_right = -449.0
+offset_bottom = -243.0
+text = "Recipes"
+
+[node name="RecipesOpen" type="Control" parent="CharacterBody2D/UI/Recipes" unique_id=848371149]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("5_4d7sh")
+TweenCurve = ExtResource("4_ir8iy")
+Speed = 6.0
+
+[node name="RecipesMenu" type="PanelContainer" parent="CharacterBody2D/UI/Recipes/RecipesOpen" unique_id=1725390828]
+layout_mode = 1
+offset_left = -112.0
+offset_top = -122.0
+offset_right = 113.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu" unique_id=886052039]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu/Scroll" unique_id=374727370]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu/Scroll/VBox" unique_id=1832636419 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu/Scroll/VBox/TextDisplay" index="0" unique_id=1142103933]
+text = "Hello"
+label_settings = SubResource("LabelSettings_l16m3")
+
+[node name="BackButton" type="Button" parent="CharacterBody2D/UI/Recipes/RecipesOpen" unique_id=1182016204]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -122.0
+offset_right = 153.0
+offset_bottom = -82.0
+text = "X"
+
+[node name="Title" type="PanelContainer" parent="CharacterBody2D/UI/Recipes/RecipesOpen" unique_id=154428734]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -145.0
+offset_right = -49.0
+offset_bottom = -122.0
+
+[node name="RecipeTitle" type="Label" parent="CharacterBody2D/UI/Recipes/RecipesOpen/Title" unique_id=1624160861]
+layout_mode = 2
+text = "Recipes"
+
+[node name="Ingredients" type="Control" parent="CharacterBody2D/UI" unique_id=2105141902]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="IngredientsButton" type="Button" parent="CharacterBody2D/UI/Ingredients" unique_id=1790807048]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -199.0
+offset_right = -449.0
+offset_bottom = -168.0
+text = "Ingredients"
+
+[node name="IngredientsOpen" type="Control" parent="CharacterBody2D/UI/Ingredients" unique_id=1311292040]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("6_ir8iy")
+TweenCurve = ExtResource("4_ir8iy")
+Speed = 6.0
+
+[node name="IngredientsMenu" type="PanelContainer" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen" unique_id=834272262]
+layout_mode = 1
+offset_left = -112.0
+offset_top = -122.0
+offset_right = 113.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu" unique_id=988778402]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu/Scroll" unique_id=196632197]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu/Scroll/VBox" unique_id=1973425250 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu/Scroll/VBox/TextDisplay" index="0" unique_id=1142103933]
+text = "Hello"
+label_settings = SubResource("LabelSettings_l16m3")
+
+[node name="BackButton" type="Button" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen" unique_id=6890863]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -122.0
+offset_right = 153.0
+offset_bottom = -82.0
+text = "X"
+
+[node name="Title" type="PanelContainer" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen" unique_id=337562705]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -145.0
+offset_right = -49.0
+offset_bottom = -122.0
+
+[node name="IngredientsTitle" type="Label" parent="CharacterBody2D/UI/Ingredients/IngredientsOpen/Title" unique_id=804927280]
+layout_mode = 2
+text = "Ingredients"
+
+[node name="FishPreparations" type="Control" parent="CharacterBody2D/UI" unique_id=1420710865]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PreparationsButton" type="Button" parent="CharacterBody2D/UI/FishPreparations" unique_id=443528854]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -237.0
+offset_right = -447.0
+offset_bottom = -206.0
+text = "Prepare Fish"
+
+[node name="PreparationsOpen" type="Control" parent="CharacterBody2D/UI/FishPreparations" unique_id=1730014426]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("5_4d7sh")
+TweenCurve = ExtResource("4_ir8iy")
+Speed = 6.0
+
+[node name="PreparationsMenu" type="PanelContainer" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen" unique_id=1501750833]
+layout_mode = 1
+offset_left = -112.0
+offset_top = -122.0
+offset_right = 113.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu" unique_id=1924458971]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu/Scroll" unique_id=196824100]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu/Scroll/VBox" unique_id=1976866043 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu/Scroll/VBox/TextDisplay" index="0" unique_id=1142103933]
+text = "Hello"
+label_settings = SubResource("LabelSettings_l16m3")
+
+[node name="BackButton" type="Button" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen" unique_id=2128599585]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -122.0
+offset_right = 153.0
+offset_bottom = -82.0
+text = "X"
+
+[node name="Title" type="PanelContainer" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen" unique_id=1655633957]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -145.0
+offset_right = -49.0
+offset_bottom = -122.0
+
+[node name="PreparationsTitle" type="Label" parent="CharacterBody2D/UI/FishPreparations/PreparationsOpen/Title" unique_id=1754184011]
+layout_mode = 2
+text = "Preparations"
+
+[node name="Meals" type="Control" parent="CharacterBody2D/UI" unique_id=14315037]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MealsButton" type="Button" parent="CharacterBody2D/UI/Meals" unique_id=267511906]
+layout_mode = 0
+offset_left = -552.0
+offset_top = -161.0
+offset_right = -449.0
+offset_bottom = -130.0
+text = "Meals"
+
+[node name="MealsOpen" type="Control" parent="CharacterBody2D/UI/Meals" unique_id=1979899408]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+script = ExtResource("5_4d7sh")
+TweenCurve = ExtResource("4_ir8iy")
+Speed = 6.0
+
+[node name="MealsMenu" type="PanelContainer" parent="CharacterBody2D/UI/Meals/MealsOpen" unique_id=782135938]
+layout_mode = 1
+offset_left = -112.0
+offset_top = -122.0
+offset_right = 113.0
+offset_bottom = 120.0
+
+[node name="Scroll" type="ScrollContainer" parent="CharacterBody2D/UI/Meals/MealsOpen/MealsMenu" unique_id=307710444]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CharacterBody2D/UI/Meals/MealsOpen/MealsMenu/Scroll" unique_id=2036741607]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Meals/MealsOpen/MealsMenu/Scroll/VBox" unique_id=77290749 instance=ExtResource("2_kdubu")]
+layout_mode = 2
+
+[node name="TextDisplay" parent="CharacterBody2D/UI/Meals/MealsOpen/MealsMenu/Scroll/VBox/TextDisplay" index="0" unique_id=1142103933]
+text = "Hello"
+label_settings = SubResource("LabelSettings_l16m3")
+
+[node name="BackButton" type="Button" parent="CharacterBody2D/UI/Meals/MealsOpen" unique_id=1756683864]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -122.0
+offset_right = 153.0
+offset_bottom = -82.0
+text = "X"
+
+[node name="Title" type="PanelContainer" parent="CharacterBody2D/UI/Meals/MealsOpen" unique_id=1756794741]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -145.0
+offset_right = -49.0
+offset_bottom = -122.0
+
+[node name="MealsTitle" type="Label" parent="CharacterBody2D/UI/Meals/MealsOpen/Title" unique_id=1193646348]
+layout_mode = 2
+text = "Meals"
+
+[node name="Fish Spawner" type="Node2D" parent="." unique_id=707128243 node_paths=PackedStringArray("Camera")]
+script = ExtResource("3_0hol4")
+Fish = ExtResource("2_epypp")
+Camera = NodePath("../CharacterBody2D/Camera2D")
+
+[node name="Timer" type="Timer" parent="Fish Spawner" unique_id=141156216]
+wait_time = 2.0
+autostart = true
+
+[node name="SQL DataBase Creator" type="Control" parent="." unique_id=36241611 node_paths=PackedStringArray("SQLController")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -704.0
+offset_top = -144.0
+offset_right = -646.0
+offset_bottom = -104.0
+script = ExtResource("4_0hol4")
+SQLController = NodePath("SQL Controller")
+
+[node name="SQL Controller" type="Control" parent="SQL DataBase Creator" unique_id=892130983 node_paths=PackedStringArray("FishStorageVisualBox", "RecipeVisualBox", "IngredientsVisualBox", "FishPreparationsVisualBox", "MealsVisualBox")]
+anchors_preset = 0
+offset_left = -654.0
+offset_top = -134.0
+offset_right = -628.0
+offset_bottom = -118.0
+script = ExtResource("5_q6r6c")
+Item = ExtResource("2_kdubu")
+RecipeButton = ExtResource("11_hqns4")
+FishStorageVisualBox = NodePath("../../CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu/Scroll/VBox")
+RecipeVisualBox = NodePath("../../CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu/Scroll/VBox")
+IngredientsVisualBox = NodePath("../../CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu/Scroll/VBox")
+FishPreparationsVisualBox = NodePath("../../CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu/Scroll/VBox")
+MealsVisualBox = NodePath("../../CharacterBody2D/UI/Meals/MealsOpen/MealsMenu/Scroll/VBox")
+
+[connection signal="area_entered" from="CharacterBody2D/Area2D" to="SQL DataBase Creator/SQL Controller" method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishStorage/OpenFishStorageButton" to="CharacterBody2D/UI/FishStorage/FishStorageOpen" method="_on_open_fish_storage_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishStorage/OpenFishStorageButton" to="SQL DataBase Creator/SQL Controller" method="_on_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishStorage/FishStorageOpen/BackButton" to="CharacterBody2D/UI/FishStorage/FishStorageOpen" method="_on_back_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Recipes/RecipesButton" to="CharacterBody2D/UI/Recipes/RecipesOpen" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Recipes/RecipesButton" to="SQL DataBase Creator/SQL Controller" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Recipes/RecipesOpen/BackButton" to="CharacterBody2D/UI/Recipes/RecipesOpen" method="_on_back_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Ingredients/IngredientsButton" to="CharacterBody2D/UI/Ingredients/IngredientsOpen" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Ingredients/IngredientsButton" to="SQL DataBase Creator/SQL Controller" method="_on_ingredients_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Ingredients/IngredientsButton" to="SQL DataBase Creator/SQL Controller" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Ingredients/IngredientsOpen/BackButton" to="CharacterBody2D/UI/Ingredients/IngredientsOpen" method="_on_back_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishPreparations/PreparationsButton" to="CharacterBody2D/UI/FishPreparations/PreparationsOpen" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishPreparations/PreparationsButton" to="SQL DataBase Creator/SQL Controller" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/FishPreparations/PreparationsOpen/BackButton" to="CharacterBody2D/UI/FishPreparations/PreparationsOpen" method="_on_back_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Meals/MealsButton" to="CharacterBody2D/UI/Meals/MealsOpen" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Meals/MealsButton" to="SQL DataBase Creator/SQL Controller" method="_on_recipes_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Meals/MealsButton" to="SQL DataBase Creator/SQL Controller" method="_on_meals_button_pressed"]
+[connection signal="pressed" from="CharacterBody2D/UI/Meals/MealsOpen/BackButton" to="CharacterBody2D/UI/Meals/MealsOpen" method="_on_back_button_pressed"]
+[connection signal="timeout" from="Fish Spawner/Timer" to="Fish Spawner" method="_on_timer_timeout"]
+
+[editable path="CharacterBody2D/UI/FishStorage/FishStorageOpen/FishStorageMenu/Scroll/VBox/TextDisplay"]
+[editable path="CharacterBody2D/UI/Recipes/RecipesOpen/RecipesMenu/Scroll/VBox/TextDisplay"]
+[editable path="CharacterBody2D/UI/Ingredients/IngredientsOpen/IngredientsMenu/Scroll/VBox/TextDisplay"]
+[editable path="CharacterBody2D/UI/FishPreparations/PreparationsOpen/PreparationsMenu/Scroll/VBox/TextDisplay"]
+[editable path="CharacterBody2D/UI/Meals/MealsOpen/MealsMenu/Scroll/VBox/TextDisplay"]

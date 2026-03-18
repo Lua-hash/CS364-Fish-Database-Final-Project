@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4qlrhg1iv1p0"]
+
+[node name="Button" type="Button" unique_id=296579028]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)

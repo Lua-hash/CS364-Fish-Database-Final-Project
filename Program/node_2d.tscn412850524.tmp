@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cj8adjp0sytuu"]
+
+[ext_resource type="Script" uid="uid://dx5jodmvan083" path="res://character_body_2d.gd" id="1_wtcfe"]
+[ext_resource type="Script" uid="uid://8ojhr7po1ifj" path="res://node_2d.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://pa8g8apbt60m" path="res://fish.gd" id="3_epypp"]
+
+[sub_resource type="Gradient" id="Gradient_wtcfe"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
+gradient = SubResource("Gradient_wtcfe")
+
+[sub_resource type="Gradient" id="Gradient_epypp"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0hol4"]
+gradient = SubResource("Gradient_epypp")
+
+[node name="Node2D" type="Node2D" unique_id=1022415411]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=735961739]
+script = ExtResource("1_wtcfe")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1406430581]
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Node2D" type="Node2D" parent="CharacterBody2D" unique_id=1847996393]
+script = ExtResource("2_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/Node2D" unique_id=1744365778]
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1702482503]
+
+[node name="Fish" type="Node2D" parent="." unique_id=2081195465 node_paths=PackedStringArray("Camera")]
+script = ExtResource("3_epypp")
+Camera = NodePath("../Camera2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="Fish" unique_id=1506691060]
+texture = SubResource("GradientTexture2D_0hol4")
